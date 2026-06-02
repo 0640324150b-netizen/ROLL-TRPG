@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROLL TRPG | FATE Core Roller</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="fate">
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" data-i18n="appBadge">TRPG Dice Utility</p>
+        <h1 data-i18n="appTitle">ROLL TRPG</h1>
+        <p class="subtitle" data-i18n="appSubtitle">Fast dice rolling for DnD and FATE Core in one web app.</p>
+      </div>
+
+      <button id="language-toggle" class="language-toggle" type="button" aria-label="Toggle language">
+        <span class="language-toggle__label" data-i18n="languageToggleLabel">TH</span>
+      </button>
+    </header>
+
+    <nav class="page-nav" aria-label="Primary">
+      <a class="nav-link" href="index.html" data-i18n="navDnd">DnD Dice</a>
+      <a class="nav-link active" href="fate.html" data-i18n="navFate">FATE Core</a>
+    </nav>
+
+    <main class="content-grid">
+      <section class="card hero-card">
+        <p class="section-tag" data-i18n="fateTag">Fudge Dice</p>
+        <h2 data-i18n="fateTitle">FATE Core Roller</h2>
+        <p data-i18n="fateDescription">Roll FATE dice with plus, blank, and minus faces. The app shows every die, the total, and the ladder result.</p>
+      </section>
+
+      <section class="card form-card">
+        <div class="form-row">
+          <label for="fate-count" data-i18n="commonDiceCount">Number of Dice</label>
+          <input id="fate-count" type="number" min="1" max="20" value="4">
+        </div>
+
+        <div class="form-row">
+          <label for="fate-modifier" data-i18n="dndModifier">Modifier</label>
+          <input id="fate-modifier" type="number" value="0">
+        </div>
+
+        <p class="helper-text" data-i18n="fateHint">Standard FATE rolls use 4 dice, but you can change it if needed.</p>
+
+        <button id="fate-roll" class="primary-button" type="button" data-i18n="fateRollButton">Roll FATE Dice</button>
+      </section>
+
+      <section class="card result-card" aria-live="polite">
+        <div class="result-heading">
+          <h3 data-i18n="commonResultTitle">Results</h3>
+          <p data-i18n="fateResultHint">Symbols, raw total, modifier, and final total are shown separately.</p>
+        </div>
+        <div id="fate-output" class="result-output empty"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

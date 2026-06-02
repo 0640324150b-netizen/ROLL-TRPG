@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROLL TRPG | DnD Roller</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="dnd">
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" data-i18n="appBadge">TRPG Dice Utility</p>
+        <h1 data-i18n="appTitle">ROLL TRPG</h1>
+        <p class="subtitle" data-i18n="appSubtitle">Fast dice rolling for DnD and FATE Core in one web app.</p>
+      </div>
+
+      <button id="language-toggle" class="language-toggle" type="button" aria-label="Toggle language">
+        <span class="language-toggle__label" data-i18n="languageToggleLabel">TH</span>
+      </button>
+    </header>
+
+    <nav class="page-nav" aria-label="Primary">
+      <a class="nav-link active" href="index.html" data-i18n="navDnd">DnD Dice</a>
+      <a class="nav-link" href="fate.html" data-i18n="navFate">FATE Core</a>
+    </nav>
+
+    <main class="content-grid">
+      <section class="card hero-card">
+        <p class="section-tag" data-i18n="dndTag">Dice And Checks</p>
+        <h2 data-i18n="dndTitle">DnD Dice Roller</h2>
+        <p data-i18n="dndDescription">Roll standard dice, use custom-sided dice, switch ADV or DIS for checks, and optionally split each die result.</p>
+      </section>
+
+      <section class="card form-card">
+        <div class="form-row">
+          <label for="dnd-sides" data-i18n="dndDieType">Die Type</label>
+          <select id="dnd-sides">
+            <option value="4">d4</option>
+            <option value="6">d6</option>
+            <option value="8">d8</option>
+            <option value="10">d10</option>
+            <option value="12">d12</option>
+            <option value="20" selected>d20</option>
+            <option value="100">d100</option>
+            <option value="custom" data-i18n="dndCustomOption">Custom</option>
+          </select>
+        </div>
+
+        <div id="dnd-custom-sides-row" class="form-row hidden">
+          <label for="dnd-custom-sides" data-i18n="dndCustomSidesLabel">Custom Sides</label>
+          <input id="dnd-custom-sides" type="number" min="2" max="1000" value="20">
+        </div>
+
+        <div class="form-row">
+          <label for="dnd-count" data-i18n="commonDiceCount">Number of Dice</label>
+          <input id="dnd-count" type="number" min="1" max="50" value="1">
+        </div>
+
+        <div class="form-row">
+          <label for="dnd-mode" data-i18n="dndModeLabel">Roll Mode</label>
+          <select id="dnd-mode">
+            <option value="normal" data-i18n="dndModeNormal">Normal</option>
+            <option value="adv" data-i18n="dndModeAdv">ADV</option>
+            <option value="dis" data-i18n="dndModeDis">DIS</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="dnd-modifier" data-i18n="dndModifier">Modifier</label>
+          <input id="dnd-modifier" type="number" value="0">
+        </div>
+
+        <label class="switch-row disabled" id="split-toggle-row" for="dnd-split-results">
+          <span>
+            <strong data-i18n="dndSplitToggleLabel">Split Individual Results</strong>
+            <small data-i18n="dndSplitToggleHint">Enabled only when the number of dice is more than 1.</small>
+          </span>
+          <input id="dnd-split-results" type="checkbox" disabled>
+        </label>
+
+        <button id="dnd-roll" class="primary-button" type="button" data-i18n="dndRollButton">Roll DnD Dice</button>
+      </section>
+
+      <section class="card result-card" aria-live="polite">
+        <div class="result-heading">
+          <h3 data-i18n="commonResultTitle">Results</h3>
+          <p data-i18n="dndResultHint">Use normal rolls for pools, or ADV and DIS for two-die checks.</p>
+        </div>
+        <div id="dnd-output" class="result-output empty"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
